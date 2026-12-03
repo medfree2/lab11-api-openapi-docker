@@ -108,30 +108,8 @@ Voir les exécutions dans l’onglet Actions. Les preuves de l’exécution livr
 
 La [validation Docker et Newman](docs/VALIDATION_DOCKER.md) a réussi : 13 tests applicatifs, 18 requêtes HTTP et 36 assertions Newman sans échec. Les rapports réels sont inclus.
 
-## Captures d’écran réelles
+## Captures d’exécution sous Windows
 
-Ces captures proviennent du navigateur et montrent les fichiers du dépôt et les étapes réellement exécutées. Une étape réussie ne signifie pas que toute la chaîne est terminée.
+Les captures des pages GitHub ont été retirées de ce README. Les nouvelles images seront prises par l’utilisateur sur Windows, après exécution des applications, puis intégrées ici après réception. Aucune capture Windows n’est présentée comme déjà disponible.
 
-### 1. Présentation du projet
-
-![Présentation du projet](docs/captures/lab11-01.jpg)
-
-### 2. Configuration Docker Compose
-
-![Configuration Docker Compose](docs/captures/lab11-02.jpg)
-
-### 3. Contrat OpenAPI
-
-![Contrat OpenAPI](docs/captures/lab11-03.jpg)
-
-### 4. Collection Postman
-
-![Collection Postman](docs/captures/lab11-04.jpg)
-
-### 5. Tests Spring exécutés sur GitHub Actions
-
-![Tests Spring exécutés sur GitHub Actions](docs/captures/lab11-05.jpg)
-
-### 6. Validation complète Docker et Newman réussie
-
-![Validation complète Docker et Newman réussie](docs/captures/lab11-06.jpg)
+Consulter le [guide des six captures](docs/CAPTURES_WINDOWS.md). Les rapports d’exécution déjà vérifiés restent conservés dans les dossiers de preuves techniques.
