@@ -106,3 +106,28 @@ Voir les exécutions dans l’onglet Actions. Les preuves de l’exécution livr
 - [L5-Swagger](https://github.com/DarkaOnLine/L5-Swagger)
 - [Démarrage et santé Docker Compose](https://docs.docker.com/compose/how-tos/startup-order/)
 - [Newman](https://github.com/postmanlabs/newman)
+
+## Captures d’écran réelles
+
+Ces captures proviennent du navigateur et montrent les fichiers du dépôt et les étapes réellement exécutées. Une étape réussie ne signifie pas que toute la chaîne est terminée.
+
+### 1. Présentation du projet
+
+![Présentation du projet](docs/captures/lab11-01.jpg)
+
+### 2. Configuration Docker Compose
+
+![Configuration Docker Compose](docs/captures/lab11-02.jpg)
+
+### 3. Contrat OpenAPI
+
+![Contrat OpenAPI](docs/captures/lab11-03.jpg)
+
+### 4. Collection Postman
+
+![Collection Postman](docs/captures/lab11-04.jpg)
+
+### 5. Tests Spring exécutés sur GitHub Actions
+
+![Tests Spring exécutés sur GitHub Actions](docs/captures/lab11-05.jpg)
+
