@@ -1,0 +1,50 @@
+name: Validation complète
+on:
+ push:
+  branches: [main]
+ pull_request:
+ workflow_dispatch:
+permissions:
+ contents: read
+concurrency:
+ group: verification-${{ github.ref }}
+ cancel-in-progress: true
+jobs:
+ spring:
+  uses: ./.github/workflows/spring-ci.yml
+ express:
+  uses: ./.github/workflows/express-ci.yml
+ laravel:
+  uses: ./.github/workflows/laravel-ci.yml
+ integration:
+  needs: [spring, express, laravel]
+  runs-on: ubuntu-latest
+  timeout-minutes: 30
+  steps:
+   - uses: actions/checkout@v4
+   - uses: actions/setup-node@v4
+     with: {node-version: '22', cache: npm, cache-dependency-path: package-lock.json}
+   - run: npm ci
+   - run: node scripts/validate-openapi.cjs
+   - run: python3 scripts/setup.py
+   - name: Construire et démarrer les conteneurs
+     run: docker compose up -d --build --wait --wait-timeout 240
+   - name: Tests HTTP et Newman
+     run: |
+      set -a
+      source .env
+      set +a
+      python3 scripts/smoke.py
+      npm run test:api
+   - name: Diagnostics
+     if: always()
+     run: |
+      mkdir -p results
+      docker compose ps > results/compose-ps.txt
+      docker compose logs --no-color > results/compose.log
+      docker image ls > results/images.txt
+   - uses: actions/upload-artifact@v4
+     if: always()
+     with: {name: integration-results, path: results/}
+   - run: docker compose down -v
+     if: always()
