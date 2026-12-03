@@ -2,6 +2,7 @@ name: Validation complète
 on:
  push:
   branches: [main]
+  paths-ignore: ['docs/**', 'README.md', 'preuves/**', '.github/workflows/captures.yml']
  pull_request:
  workflow_dispatch:
 permissions:

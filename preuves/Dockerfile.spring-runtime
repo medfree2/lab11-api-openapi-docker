@@ -1,0 +1,9 @@
+# Le JAR provient des sources du même commit ; aucun résultat n'est remplacé.
+FROM eclipse-temurin:21-jre-alpine
+RUN apk add --no-cache curl && addgroup -S app && adduser -S app -G app
+WORKDIR /app
+COPY --chown=app:app target/product-api-1.0.0.jar app.jar
+USER app
+EXPOSE 8080
+HEALTHCHECK --interval=10s --start-period=60s CMD curl -fsS http://localhost:8080/api/health || exit 1
+ENTRYPOINT ["java","-XX:MaxRAMPercentage=65","-jar","app.jar"]

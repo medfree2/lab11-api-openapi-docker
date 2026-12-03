@@ -1,0 +1,39 @@
+name: Captures apres execution
+on:
+  push:
+    branches: [main]
+    paths: ['preuves/**', '.github/workflows/captures.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21', cache: maven, cache-dependency-path: spring-api/pom.xml}
+      - uses: docker/setup-buildx-action@v3
+      - run: python3 scripts/setup.py
+      # Les API et MySQL sont réellement lancés avant tout test ou capture.
+      - run: bash preuves/construire.sh
+      - run: npm ci
+      - name: Verifier les reponses et les collections
+        run: |
+          set -a; source .env; set +a
+          python3 scripts/smoke.py
+          npm run test:api
+      - run: bash preuves/installer-navigateur.sh
+      # Les six images montrent les réponses GET et POST dans Swagger.
+      - name: Capturer les interfaces executees
+        run: |
+          set -a; source .env; set +a
+          LAB_NUMBER=11 node preuves/capture.cjs api
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: captures-lab11, path: results/}
+      - run: docker compose down -v
+        if: always()
