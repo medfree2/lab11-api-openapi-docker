@@ -1,0 +1,2681 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "29f0958e-679f-4ce9-8714-05e6312e157a",
+        "name": "Santé et connexion SQL",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "health"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "method": "GET",
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "{{API_KEY}}",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "7281d741-3ea6-4652-a3b8-2129f58f6ed5",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Code HTTP 200\",()=>pm.response.to.have.status(200));"
+              ],
+              "_lastExecutionId": "571d18cc-37b7-4cda-8be2-74397ec66997"
+            }
+          }
+        ]
+      },
+      {
+        "id": "428c27e7-9bb5-45a3-912b-ac884a2672e5",
+        "name": "Clé absente refusée",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "method": "GET",
+          "auth": {
+            "type": "noauth",
+            "noauth": []
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "f7e8ea2a-37a4-4d3d-a6e0-5e82501d789f",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Code HTTP 401\",()=>pm.response.to.have.status(401));"
+              ],
+              "_lastExecutionId": "b1575be0-02df-4727-907c-0f97522f1236"
+            }
+          }
+        ]
+      },
+      {
+        "id": "5b44cd4c-8874-405a-a147-66dc12966050",
+        "name": "Créer un produit",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"name\": \"Clavier m\\u00e9canique\", \"price\": 79.99}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "{{API_KEY}}",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "a32a8812-3bb6-4911-adb4-d1bbd128390d",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Code HTTP 201\",()=>pm.response.to.have.status(201));",
+                "pm.test(\"Identifiant présent\",()=>pm.expect(pm.response.json().id).to.be.a(\"number\"));",
+                "pm.environment.set(\"productId\",pm.response.json().id);"
+              ],
+              "_lastExecutionId": "ca8268e6-31d9-4f4d-8521-28bff9e7af68"
+            }
+          }
+        ]
+      },
+      {
+        "id": "b0b4270d-1fe2-4b7f-8743-00bdc4ac3942",
+        "name": "Lister les produits",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "method": "GET",
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "{{API_KEY}}",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "bdb5bbfe-4c80-4b08-aab3-98696b5ee4eb",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Code HTTP 200\",()=>pm.response.to.have.status(200));",
+                "pm.test(\"Tableau non vide\",()=>pm.expect(pm.response.json().length).to.be.above(0));"
+              ],
+              "_lastExecutionId": "137772ff-000b-4bfb-9ed4-8cb489c06775"
+            }
+          }
+        ]
+      },
+      {
+        "id": "4a575de5-40aa-42b8-8f8d-c307a78b5ad4",
+        "name": "Lire le produit créé",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products",
+              "{{productId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "method": "GET",
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "{{API_KEY}}",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "ddcb6dd4-31f1-4b1e-bc05-1c07fc246d01",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Code HTTP 200\",()=>pm.response.to.have.status(200));"
+              ],
+              "_lastExecutionId": "92af55d5-57ac-484d-b7ae-f10cfdd576c2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "14ad42c0-8d17-420e-b6db-6d708b6a6ef2",
+        "name": "Remplacer le produit",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products",
+              "{{productId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"name\": \"Clavier modifi\\u00e9\", \"price\": 89.99}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "{{API_KEY}}",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "0f5588e9-dd81-47df-a3e4-e872e7106504",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Code HTTP 200\",()=>pm.response.to.have.status(200));"
+              ],
+              "_lastExecutionId": "0108f270-3770-43bc-a926-729ff2cbd05b"
+            }
+          }
+        ]
+      },
+      {
+        "id": "83d2b89b-77cb-4c82-a565-bc03727f6a14",
+        "name": "Modifier uniquement le prix",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products",
+              "{{productId}}",
+              "price"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PATCH",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"price\": 99.99}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "{{API_KEY}}",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "76ee048f-7623-47b8-ae84-a9b758976517",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Code HTTP 200\",()=>pm.response.to.have.status(200));",
+                "pm.test(\"Prix modifié\",()=>pm.expect(Number(pm.response.json().price)).to.eql(99.99));"
+              ],
+              "_lastExecutionId": "d0d52959-d314-4438-8846-94d265f33d2b"
+            }
+          }
+        ]
+      },
+      {
+        "id": "2508de37-0aad-43b8-a255-078cbf8fefea",
+        "name": "Supprimer le produit",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products",
+              "{{productId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "method": "DELETE",
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "{{API_KEY}}",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "0aacfd4d-91a4-4f01-8004-98d70eb1ac23",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Code HTTP 204\",()=>pm.response.to.have.status(204));"
+              ],
+              "_lastExecutionId": "869a7030-00a7-4d99-bf97-e5bd3e87a42a"
+            }
+          }
+        ]
+      },
+      {
+        "id": "525211a9-0167-442a-8048-2d876b43df5a",
+        "name": "Vérifier la suppression",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "products",
+              "{{productId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "method": "GET",
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "{{API_KEY}}",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "20880f29-279c-4a22-b358-600e258cd1d8",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Code HTTP 404\",()=>pm.response.to.have.status(404));"
+              ],
+              "_lastExecutionId": "1bd51988-c038-40e5-bf02-084bbf959468"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [],
+    "variable": [],
+    "info": {
+      "_postman_id": "a80de090-417e-464a-b1b6-f0e78e30a413",
+      "name": "API Produits — express",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    }
+  },
+  "environment": {
+    "_": {
+      "postman_variable_scope": "environment"
+    },
+    "id": "70b41ec0-e6d9-4e49-9cc9-3cb04c2e43fd",
+    "name": "dev-express",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://localhost:3000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "[MASQUÉ]",
+        "key": "API_KEY"
+      },
+      {
+        "type": "any",
+        "value": 8,
+        "key": "productId"
+      }
+    ]
+  },
+  "globals": {
+    "id": "eda2f515-6d34-4a3d-86f1-f189ca84bcb4",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 12,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 9,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 25.22222222222222,
+      "responseMin": 1,
+      "responseMax": 88,
+      "responseSd": 34.253232703166624,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1796306779839,
+      "completed": 1796306780171
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 9,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "aec40fc4-06c6-4ab8-b665-09f758de7d3a",
+          "httpRequestId": "3d910359-d16d-4d6d-bc1b-7629064ef97d"
+        },
+        "item": {
+          "id": "29f0958e-679f-4ce9-8714-05e6312e157a",
+          "name": "Santé et connexion SQL",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "health"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "string",
+                  "value": "{{API_KEY}}",
+                  "key": "token"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "7281d741-3ea6-4652-a3b8-2129f58f6ed5",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code HTTP 200\",()=>pm.response.to.have.status(200));"
+                ],
+                "_lastExecutionId": "571d18cc-37b7-4cda-8be2-74397ec66997"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "health"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [MASQUÉ]",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "3e363aa2-9189-4603-9e5b-5ab10571997f",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET",
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "[MASQUÉ]",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": {
+          "id": "ddaa4b3c-d449-44c8-b203-310f06640adb",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "15"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"f-VaSQ4oDUiZblZNAEkkN+sX+q3Sg\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 14:06:19 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              111,
+              107,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 5,
+          "responseSize": 15
+        },
+        "id": "29f0958e-679f-4ce9-8714-05e6312e157a",
+        "assertions": [
+          {
+            "assertion": "Code HTTP 200",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "39e809cf-6f02-438e-9ab2-0809d183a333",
+          "length": 9,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "fe010581-9fa0-42d3-a881-326db94de915"
+        },
+        "item": {
+          "id": "428c27e7-9bb5-45a3-912b-ac884a2672e5",
+          "name": "Clé absente refusée",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "auth": {
+              "type": "noauth",
+              "noauth": []
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f7e8ea2a-37a4-4d3d-a6e0-5e82501d789f",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code HTTP 401\",()=>pm.response.to.have.status(401));"
+                ],
+                "_lastExecutionId": "b1575be0-02df-4727-907c-0f97522f1236"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "2614b77e-953e-4123-842a-1f029d848ec9",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET",
+          "auth": {
+            "type": "noauth",
+            "noauth": []
+          }
+        },
+        "response": {
+          "id": "f63375df-48f3-47e1-9289-c363f7df7ec6",
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "38"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"26-OOv+tqlp7tZUc2jOb1AVRqfZjhY\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 14:06:19 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              65,
+              117,
+              116,
+              104,
+              101,
+              110,
+              116,
+              105,
+              102,
+              105,
+              99,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              114,
+              101,
+              113,
+              117,
+              105,
+              115,
+              101,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 1,
+          "responseSize": 38
+        },
+        "id": "428c27e7-9bb5-45a3-912b-ac884a2672e5",
+        "assertions": [
+          {
+            "assertion": "Code HTTP 401",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "d48d525c-b16f-4e36-a35c-00eab98545c2",
+          "length": 9,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "dfde641a-bfab-4645-8109-b47bea797b90"
+        },
+        "item": {
+          "id": "5b44cd4c-8874-405a-a147-66dc12966050",
+          "name": "Créer un produit",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Clavier m\\u00e9canique\", \"price\": 79.99}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "string",
+                  "value": "{{API_KEY}}",
+                  "key": "token"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a32a8812-3bb6-4911-adb4-d1bbd128390d",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code HTTP 201\",()=>pm.response.to.have.status(201));",
+                  "pm.test(\"Identifiant présent\",()=>pm.expect(pm.response.json().id).to.be.a(\"number\"));",
+                  "pm.environment.set(\"productId\",pm.response.json().id);"
+                ],
+                "_lastExecutionId": "ca8268e6-31d9-4f4d-8521-28bff9e7af68"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [MASQUÉ]",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "d3ac17de-2ed5-44ab-a265-305be956f773",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "50",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"name\": \"Clavier m\\u00e9canique\", \"price\": 79.99}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "[MASQUÉ]",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": {
+          "id": "0e9ef246-349f-4413-9c17-96a05d970f11",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "50"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"32-tCMJkX7Pr/cCuwMyy6j/KQRsBYo\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 14:06:19 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              56,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              67,
+              108,
+              97,
+              118,
+              105,
+              101,
+              114,
+              32,
+              109,
+              195,
+              169,
+              99,
+              97,
+              110,
+              105,
+              113,
+              117,
+              101,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              55,
+              57,
+              46,
+              57,
+              57,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 50
+        },
+        "id": "5b44cd4c-8874-405a-a147-66dc12966050",
+        "assertions": [
+          {
+            "assertion": "Code HTTP 201",
+            "skipped": false
+          },
+          {
+            "assertion": "Identifiant présent",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "a24c100c-25f6-49cc-9378-00f99881a047",
+          "length": 9,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "b567a375-ea60-4bb0-b697-80676dce9da0"
+        },
+        "item": {
+          "id": "b0b4270d-1fe2-4b7f-8743-00bdc4ac3942",
+          "name": "Lister les produits",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "string",
+                  "value": "{{API_KEY}}",
+                  "key": "token"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "bdb5bbfe-4c80-4b08-aab3-98696b5ee4eb",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"Tableau non vide\",()=>pm.expect(pm.response.json().length).to.be.above(0));"
+                ],
+                "_lastExecutionId": "137772ff-000b-4bfb-9ed4-8cb489c06775"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "products"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [MASQUÉ]",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "0218ed9d-66b1-4c54-95c6-3297f7f936d6",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET",
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "[MASQUÉ]",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": {
+          "id": "504b1957-29ab-4c1f-8571-e6af45f275ab",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "177"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"b1-Dw2QS7c+zmK6JEL+zdu2rm3atgU\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 14:06:19 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              80,
+              114,
+              111,
+              100,
+              117,
+              105,
+              116,
+              32,
+              65,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              49,
+              48,
+              46,
+              57,
+              57,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              80,
+              114,
+              111,
+              100,
+              117,
+              105,
+              116,
+              32,
+              66,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              49,
+              53,
+              46,
+              52,
+              57,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              51,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              80,
+              114,
+              111,
+              100,
+              117,
+              105,
+              116,
+              32,
+              67,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              55,
+              46,
+              50,
+              53,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              56,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              67,
+              108,
+              97,
+              118,
+              105,
+              101,
+              114,
+              32,
+              109,
+              195,
+              169,
+              99,
+              97,
+              110,
+              105,
+              113,
+              117,
+              101,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              55,
+              57,
+              46,
+              57,
+              57,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 2,
+          "responseSize": 177
+        },
+        "id": "b0b4270d-1fe2-4b7f-8743-00bdc4ac3942",
+        "assertions": [
+          {
+            "assertion": "Code HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Tableau non vide",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "27b635d6-2dcc-4a63-a8a3-9cf6de879ad2",
+          "length": 9,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "8f37aff5-4931-43fa-aac6-2956617432e2"
+        },
+        "item": {
+          "id": "4a575de5-40aa-42b8-8f8d-c307a78b5ad4",
+          "name": "Lire le produit créé",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "string",
+                  "value": "{{API_KEY}}",
+                  "key": "token"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "ddcb6dd4-31f1-4b1e-bc05-1c07fc246d01",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code HTTP 200\",()=>pm.response.to.have.status(200));"
+                ],
+                "_lastExecutionId": "92af55d5-57ac-484d-b7ae-f10cfdd576c2"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "products",
+              "8"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [MASQUÉ]",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "667acb77-d5d1-45c5-ae9f-821b03d9eee0",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET",
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "[MASQUÉ]",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": {
+          "id": "7e8f21db-ffe0-4eb0-b5b9-8e04d4b1ed47",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "50"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"32-tCMJkX7Pr/cCuwMyy6j/KQRsBYo\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 14:06:19 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              56,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              67,
+              108,
+              97,
+              118,
+              105,
+              101,
+              114,
+              32,
+              109,
+              195,
+              169,
+              99,
+              97,
+              110,
+              105,
+              113,
+              117,
+              101,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              55,
+              57,
+              46,
+              57,
+              57,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 2,
+          "responseSize": 50
+        },
+        "id": "4a575de5-40aa-42b8-8f8d-c307a78b5ad4",
+        "assertions": [
+          {
+            "assertion": "Code HTTP 200",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "bcb403b1-5036-4507-8ee5-5b72421a33a7",
+          "length": 9,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "9c0148de-227f-4004-9c4b-c24c7b8b1b5c"
+        },
+        "item": {
+          "id": "14ad42c0-8d17-420e-b6db-6d708b6a6ef2",
+          "name": "Remplacer le produit",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Clavier modifi\\u00e9\", \"price\": 89.99}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "string",
+                  "value": "{{API_KEY}}",
+                  "key": "token"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "0f5588e9-dd81-47df-a3e4-e872e7106504",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code HTTP 200\",()=>pm.response.to.have.status(200));"
+                ],
+                "_lastExecutionId": "0108f270-3770-43bc-a926-729ff2cbd05b"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "products",
+              "8"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [MASQUÉ]",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e4fed94a-a74f-4bad-b1ee-c4867ca5564d",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "48",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"name\": \"Clavier modifi\\u00e9\", \"price\": 89.99}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "[MASQUÉ]",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": {
+          "id": "b7d85116-fbe1-464b-8570-eceb19e9c462",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "48"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"30-wOcOIfxrvwxEp0I4kZ94S3V2ZZA\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 14:06:20 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              56,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              67,
+              108,
+              97,
+              118,
+              105,
+              101,
+              114,
+              32,
+              109,
+              111,
+              100,
+              105,
+              102,
+              105,
+              195,
+              169,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              56,
+              57,
+              46,
+              57,
+              57,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 88,
+          "responseSize": 48
+        },
+        "id": "14ad42c0-8d17-420e-b6db-6d708b6a6ef2",
+        "assertions": [
+          {
+            "assertion": "Code HTTP 200",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "cac1e076-cfca-4d6a-bdb9-36e497742e13",
+          "length": 9,
+          "cycles": 1,
+          "position": 6,
+          "iteration": 0,
+          "httpRequestId": "1dd8d3a4-5f39-461b-b46e-a0cf1b3ee98e"
+        },
+        "item": {
+          "id": "83d2b89b-77cb-4c82-a565-bc03727f6a14",
+          "name": "Modifier uniquement le prix",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products",
+                "{{productId}}",
+                "price"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"price\": 99.99}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "string",
+                  "value": "{{API_KEY}}",
+                  "key": "token"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "76ee048f-7623-47b8-ae84-a9b758976517",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"Prix modifié\",()=>pm.expect(Number(pm.response.json().price)).to.eql(99.99));"
+                ],
+                "_lastExecutionId": "d0d52959-d314-4438-8846-94d265f33d2b"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "products",
+              "8",
+              "price"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [MASQUÉ]",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "1335e7b8-a64d-486c-b281-cda4b630d4b6",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "16",
+              "system": true
+            }
+          ],
+          "method": "PATCH",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"price\": 99.99}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "[MASQUÉ]",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": {
+          "id": "87ee5dde-09df-47d9-95eb-aa20ca0c54f5",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "48"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"30-QuaSF602sqsQEA8rinF9JyHspZI\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 14:06:20 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              56,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              67,
+              108,
+              97,
+              118,
+              105,
+              101,
+              114,
+              32,
+              109,
+              111,
+              100,
+              105,
+              102,
+              105,
+              195,
+              169,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              57,
+              57,
+              46,
+              57,
+              57,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 40,
+          "responseSize": 48
+        },
+        "id": "83d2b89b-77cb-4c82-a565-bc03727f6a14",
+        "assertions": [
+          {
+            "assertion": "Code HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Prix modifié",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "73e0b843-39b4-43e6-9e3a-c0842f66c2c0",
+          "length": 9,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "5688988c-6aab-40c0-aed1-bb8295de851a"
+        },
+        "item": {
+          "id": "2508de37-0aad-43b8-a255-078cbf8fefea",
+          "name": "Supprimer le produit",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "string",
+                  "value": "{{API_KEY}}",
+                  "key": "token"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "0aacfd4d-91a4-4f01-8004-98d70eb1ac23",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code HTTP 204\",()=>pm.response.to.have.status(204));"
+                ],
+                "_lastExecutionId": "869a7030-00a7-4d99-bf97-e5bd3e87a42a"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "products",
+              "8"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [MASQUÉ]",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "88769b59-c5e2-4cda-8e57-d1e72aa5af68",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "DELETE",
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "[MASQUÉ]",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": {
+          "id": "bac3d550-8127-4a61-9161-2d07abef37cb",
+          "status": "No Content",
+          "code": 204,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 14:06:20 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": []
+          },
+          "cookie": [],
+          "responseTime": 83,
+          "responseSize": 0
+        },
+        "id": "2508de37-0aad-43b8-a255-078cbf8fefea",
+        "assertions": [
+          {
+            "assertion": "Code HTTP 204",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "a9c54f6b-3039-405d-a88b-a57dd7dfdda2",
+          "length": 9,
+          "cycles": 1,
+          "position": 8,
+          "iteration": 0,
+          "httpRequestId": "62ff4af1-0cd1-4260-b673-bac249663580"
+        },
+        "item": {
+          "id": "525211a9-0167-442a-8048-2d876b43df5a",
+          "name": "Vérifier la suppression",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "string",
+                  "value": "{{API_KEY}}",
+                  "key": "token"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "20880f29-279c-4a22-b358-600e258cd1d8",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code HTTP 404\",()=>pm.response.to.have.status(404));"
+                ],
+                "_lastExecutionId": "1bd51988-c038-40e5-bf02-084bbf959468"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "products",
+              "8"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer [MASQUÉ]",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "c2063737-dfe4-441f-bf12-c184eabc9474",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET",
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "[MASQUÉ]",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": {
+          "id": "5e027722-6457-47bc-8d0d-61e2519a9696",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "33"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"21-d8izSR7WYU4LveG7YYi9wi7n2kM\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 03 Dec 2026 14:06:20 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              80,
+              114,
+              111,
+              100,
+              117,
+              105,
+              116,
+              32,
+              105,
+              110,
+              116,
+              114,
+              111,
+              117,
+              118,
+              97,
+              98,
+              108,
+              101,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 33
+        },
+        "id": "525211a9-0167-442a-8048-2d876b43df5a",
+        "assertions": [
+          {
+            "assertion": "Code HTTP 404",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 459
+    },
+    "failures": [],
+    "error": null
+  }
+}

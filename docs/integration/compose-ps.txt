@@ -1,0 +1,6 @@
+NAME                        IMAGE                             COMMAND                  SERVICE       CREATED          STATUS                    PORTS
+backend-lab-express-api-1   backend-lab/express:local         "docker-entrypoint.s…"   express-api   37 seconds ago   Up 26 seconds (healthy)   127.0.0.1:3000->3000/tcp
+backend-lab-laravel-api-1   backend-lab/laravel-nginx:local   "/docker-entrypoint.…"   laravel-api   37 seconds ago   Up 25 seconds (healthy)   127.0.0.1:8000->80/tcp
+backend-lab-laravel-php-1   backend-lab/laravel-php:local     "docker-php-entrypoi…"   laravel-php   37 seconds ago   Up 26 seconds             9000/tcp
+backend-lab-mysql-1         mysql:8.4                         "docker-entrypoint.s…"   mysql         37 seconds ago   Up 36 seconds (healthy)   3306/tcp, 33060/tcp
+backend-lab-spring-api-1    backend-lab/spring:local          "java -XX:MaxRAMPerc…"   spring-api    37 seconds ago   Up 26 seconds (healthy)   127.0.0.1:8080->8080/tcp

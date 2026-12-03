@@ -1,0 +1,12 @@
+IMAGE                                               ID             DISK USAGE   CONTENT SIZE   EXTRA
+backend-lab/express:local                           7857a9ca7d97        289MB         69.5MB   U    
+backend-lab/laravel-nginx:local                     5f8ba5477d0d        102MB         28.8MB   U    
+backend-lab/laravel-php:local                       393f0945837f        225MB         52.7MB   U    
+backend-lab/spring:local                            25e0195afd44        409MB          130MB   U    
+ghcr.io/dependabot/dependabot-updater-core:latest   02e4641ea31f       1.27GB          340MB        
+ghcr.io/github/gh-aw-firewall/agent:latest          271aa6f147ef       1.47GB          372MB        
+ghcr.io/github/gh-aw-firewall/api-proxy:latest      04779d40ad81        534MB          129MB        
+ghcr.io/github/gh-aw-firewall/squid:latest          00fa6db859de       85.4MB         24.8MB        
+ghcr.io/github/gh-aw-mcpg:latest                    3223d0c57522        270MB         81.5MB        
+ghcr.io/github/github-mcp-server:latest             040c4e998100       72.7MB         17.8MB        
+mysql:8.4                                           dda33f32f0a2        1.1GB          247MB   U    

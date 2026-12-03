@@ -1,0 +1,18 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> lab-products-express@1.0.0 test
+> node --test --test-reporter=spec test/*.test.js
+
+✔ refus sans clé et avec une clé invalide (68.651976ms)
+✔ CRUD et modification du prix (38.565468ms)
+✔ validation et précision des montants (20.973151ms)
+✔ documentation et santé (15.254567ms)
+✔ erreur SQL sans fuite technique (9.386565ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 469.282335

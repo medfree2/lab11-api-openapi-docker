@@ -1,0 +1,10 @@
+
+   PASS  Tests\Feature\ProductApiTest
+  ✓ authentication required                                              0.26s  
+  ✓ crud and price                                                       0.03s  
+  ✓ invalid payload                                                      0.01s  
+  ✓ health and documentation generation                                  0.06s  
+
+  Tests:    4 passed (14 assertions)
+  Duration: 0.43s
+

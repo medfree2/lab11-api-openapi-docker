@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="/home/runner/work/lab11-api-openapi-docker/lab11-api-openapi-docker/laravel-api/phpunit.xml" tests="4" assertions="14" errors="0" failures="0" skipped="0" time="0.264952">
+    <testsuite name="Feature" tests="4" assertions="14" errors="0" failures="0" skipped="0" time="0.264952">
+      <testsuite name="Tests\Feature\ProductApiTest" file="/home/runner/work/lab11-api-openapi-docker/lab11-api-openapi-docker/laravel-api/tests/Feature/ProductApiTest.php" tests="4" assertions="14" errors="0" failures="0" skipped="0" time="0.264952">
+        <testcase name="test_authentication_required" file="/home/runner/work/lab11-api-openapi-docker/lab11-api-openapi-docker/laravel-api/tests/Feature/ProductApiTest.php" line="23" class="Tests\Feature\ProductApiTest" classname="Tests.Feature.ProductApiTest" assertions="1" time="0.200992"/>
+        <testcase name="test_crud_and_price" file="/home/runner/work/lab11-api-openapi-docker/lab11-api-openapi-docker/laravel-api/tests/Feature/ProductApiTest.php" line="28" class="Tests\Feature\ProductApiTest" classname="Tests.Feature.ProductApiTest" assertions="8" time="0.024204"/>
+        <testcase name="test_invalid_payload" file="/home/runner/work/lab11-api-openapi-docker/lab11-api-openapi-docker/laravel-api/tests/Feature/ProductApiTest.php" line="38" class="Tests\Feature\ProductApiTest" classname="Tests.Feature.ProductApiTest" assertions="2" time="0.008280"/>
+        <testcase name="test_health_and_documentation_generation" file="/home/runner/work/lab11-api-openapi-docker/lab11-api-openapi-docker/laravel-api/tests/Feature/ProductApiTest.php" line="44" class="Tests\Feature\ProductApiTest" classname="Tests.Feature.ProductApiTest" assertions="3" time="0.031476"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

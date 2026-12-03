@@ -1,8 +1,5 @@
 # Lab 11 — Documentation, tests et conteneurisation des API REST
 
-**Mohammed Noureddine**  
-Master Professionnel d’Université – Intelligence Artificielle, Ingénierie des Données et Développement Web/Mobile (IAIDDWM).
-
 ## Objectif
 
 Trois API produit fonctionnellement comparables : Java 21 / Spring Boot 3.5 / JPA, Node.js 22 / Express 5 / mysql2, PHP 8.4 / Laravel 12 / Eloquent. Les trois utilisent MySQL 8.4, la même table et les mêmes données. L’historique des projets précédents est expliqué dans [PROVENANCE.md](docs/PROVENANCE.md).
@@ -106,6 +103,10 @@ Voir les exécutions dans l’onglet Actions. Les preuves de l’exécution livr
 - [L5-Swagger](https://github.com/DarkaOnLine/L5-Swagger)
 - [Démarrage et santé Docker Compose](https://docs.docker.com/compose/how-tos/startup-order/)
 - [Newman](https://github.com/postmanlabs/newman)
+
+## Résultats vérifiés
+
+La [validation Docker et Newman](docs/VALIDATION_DOCKER.md) a réussi : 13 tests applicatifs, 18 requêtes HTTP et 36 assertions Newman sans échec. Les rapports réels sont inclus.
 
 ## Captures d’écran réelles
 
