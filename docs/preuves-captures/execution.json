@@ -1,0 +1,32 @@
+{
+  "laboratoire": 11,
+  "execution": "https://github.com/medfree2/lab11-api-openapi-docker/actions/runs/47202355392",
+  "commit": "8aa6f5303e32fe086dffb734193eed9ba151b342",
+  "environnement": "Applications Docker sur un runner Linux GitHub Actions ; navigateur Chromium",
+  "captures": [
+    {
+      "fichier": "lab11-01.jpg",
+      "sha256": "d727d2679ebb526b140664dfc6abe85e908e02a1febf08951693e25d48b36b05"
+    },
+    {
+      "fichier": "lab11-02.jpg",
+      "sha256": "1453bc78b975bb45db70e69c5c3c018a11fb86e5256a50a23be68bdec6ff1f0f"
+    },
+    {
+      "fichier": "lab11-03.jpg",
+      "sha256": "48a701a0b433c41adeeb9ae8e74e7083986768a90b37ecf0a21082e1a1dc5feb"
+    },
+    {
+      "fichier": "lab11-04.jpg",
+      "sha256": "775796dd23dec24f71543bd08bde0f7be4cddd4a23e63e2459c5c3d97a353da2"
+    },
+    {
+      "fichier": "lab11-05.jpg",
+      "sha256": "9bc09cb31a3a367407c10759bcf7a8e757d6c73e7568cc4609923c2851256464"
+    },
+    {
+      "fichier": "lab11-06.jpg",
+      "sha256": "3b3ec6bb9cfadfcfa36a1c1a597f35d47c7cf1b41f76d1d8e9b566a81815e3f7"
+    }
+  ]
+}

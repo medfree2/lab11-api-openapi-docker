@@ -108,8 +108,34 @@ Voir les exécutions dans l’onglet Actions. Les preuves de l’exécution livr
 
 La [validation Docker et Newman](docs/VALIDATION_DOCKER.md) a réussi : 13 tests applicatifs, 18 requêtes HTTP et 36 assertions Newman sans échec. Les rapports réels sont inclus.
 
-## Captures d’exécution sous Windows
+## Captures après exécution
 
-Les captures des pages GitHub ont été retirées de ce README. Les nouvelles images seront prises par l’utilisateur sur Windows, après exécution des applications, puis intégrées ici après réception. Aucune capture Windows n’est présentée comme déjà disponible.
+Les 6 captures ci-dessous proviennent des applications ou des rapports réellement exécutés, dans Docker sur un runner Linux avec Chromium. Elles ne représentent ni des pages GitHub ni une exécution sous Windows.
 
-Consulter le [guide des six captures](docs/CAPTURES_WINDOWS.md). Les rapports d’exécution déjà vérifiés restent conservés dans les dossiers de preuves techniques.
+[Exécution source](https://github.com/medfree2/lab11-api-openapi-docker/actions/runs/47202355392) · commit `8aa6f5303e32fe086dffb734193eed9ba151b342` · [provenance et empreintes](docs/preuves-captures/execution.json).
+
+### Spring Boot : consultation réelle, HTTP 200
+
+![Spring Boot : consultation réelle, HTTP 200](docs/captures/lab11-01.jpg)
+
+### Spring Boot : création réelle, HTTP 201
+
+![Spring Boot : création réelle, HTTP 201](docs/captures/lab11-02.jpg)
+
+### Express : consultation réelle, HTTP 200
+
+![Express : consultation réelle, HTTP 200](docs/captures/lab11-03.jpg)
+
+### Express : création réelle, HTTP 201
+
+![Express : création réelle, HTTP 201](docs/captures/lab11-04.jpg)
+
+### Laravel : consultation réelle, HTTP 200
+
+![Laravel : consultation réelle, HTTP 200](docs/captures/lab11-05.jpg)
+
+### Laravel : création réelle, HTTP 201
+
+![Laravel : création réelle, HTTP 201](docs/captures/lab11-06.jpg)
+
+La reproduction manuelle sous Windows est décrite dans le [guide des captures](docs/CAPTURES_WINDOWS.md).
