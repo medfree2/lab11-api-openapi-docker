@@ -132,3 +132,6 @@ Ces captures proviennent du navigateur et montrent les fichiers du dépôt et le
 
 ![Tests Spring exécutés sur GitHub Actions](docs/captures/lab11-05.jpg)
 
+### 6. Validation complète Docker et Newman réussie
+
+![Validation complète Docker et Newman réussie](docs/captures/lab11-06.jpg)
