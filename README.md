@@ -1,5 +1,22 @@
 # Lab 11 — Documentation, tests et conteneurisation des API REST
 
+## Guide de lecture et livrables
+
+Ce README est le document principal du laboratoire. Il présente le lancement des trois API, leur contrat HTTP, les tests exécutés et les captures des applications.
+
+| Livrable | Fichiers et preuves |
+| --- | --- |
+| API Spring Boot, Express et Laravel | [Spring](spring-api/), [Express](express-api/), [Laravel](laravel-api/) |
+| Documentation et essais interactifs | [Contrat OpenAPI](openapi/openapi.yaml), interfaces Swagger décrites ci-dessous |
+| Tests Postman automatisés | [Collections et environnements](postman/), [rapports Newman réels](docs/integration/newman/) |
+| Conteneurisation | [Configuration Docker Compose](docker-compose.yml), Dockerfiles dans chaque API |
+| Résultats exécutés | [Validation Docker et tests](docs/VALIDATION_DOCKER.md) : 13 tests applicatifs, 18 requêtes HTTP et 36 assertions Newman réussis |
+| Captures après exécution | [Six captures intégrées ci-dessous](#captures-après-exécution), [provenance](docs/preuves-captures/execution.json) |
+
+## Bilan du laboratoire
+
+Les trois API exposent le même CRUD et démarrent avec MySQL dans Docker. Les essais couvrent les succès, la validation, le refus sans clé et la ressource absente après suppression. Les tailles d’images réellement mesurées et les limites sont détaillées dans le rapport de validation ; les commandes de reproduction figurent dans les sections suivantes.
+
 ## Objectif
 
 Trois API produit fonctionnellement comparables : Java 21 / Spring Boot 3.5 / JPA, Node.js 22 / Express 5 / mysql2, PHP 8.4 / Laravel 12 / Eloquent. Les trois utilisent MySQL 8.4, la même table et les mêmes données. L’historique des projets précédents est expliqué dans [PROVENANCE.md](docs/PROVENANCE.md).
@@ -94,7 +111,7 @@ Les volumes sont conservés par `down`. La suppression volontaire du volume de t
 
 Le workflow **Validation complète** exécute les tests des trois langages, puis construit et démarre le Compose réel. Il vérifie les endpoints, lance Newman et conserve les rapports, journaux Docker et tailles des images comme artefacts GitHub Actions. La suite Laravel est rejouée sur un service MySQL de test distinct.
 
-Voir les exécutions dans l’onglet Actions. Les preuves de l’exécution livrée et les captures réelles sont dans `docs/` lorsqu’elles ont été rapatriées. Les QCM MLIAEdu ne sont pas passés par ces scripts.
+Les preuves d’exécution et les captures sont incluses dans `docs/` et accessibles par les liens de ce README. Les exécutions reproductibles sont également disponibles dans l’onglet Actions.
 
 ## Références
 
