@@ -1,4 +1,7 @@
+# Lab 11 : trois API et une base persistante dans un réseau Compose privé.
+# Les substitutions obligatoires proviennent du .env généré par scripts/setup.py.
 name: backend-lab
+## Configuration SQL partagée ; l’ancre évite les divergences entre API.
 x-api-environment: &api-env
  DB_CONNECTION: mysql
  DB_HOST: mysql
@@ -8,6 +11,8 @@ x-api-environment: &api-env
  DB_PASSWORD: ${DB_PASSWORD:?Exécuter scripts/setup.py}
  API_KEY: ${API_KEY:?Exécuter scripts/setup.py}
 services:
+ # MySQL initialise les données au premier démarrage du volume seulement.
+ # Aucun port SQL n’est publié sur le poste hôte.
  mysql:
   image: mysql:8.4
   environment:
@@ -24,6 +29,8 @@ services:
    timeout: 5s
    retries: 30
   mem_limit: 768m
+ # Les API attendent la santé MySQL ; les contrôles HTTP sont dans les images.
+ # Les ports sont liés à 127.0.0.1 pour conserver une démonstration locale.
  spring-api:
   build: ./spring-api
   image: ${IMAGE_PREFIX:-backend-lab}/spring:${IMAGE_TAG:-local}
@@ -42,6 +49,8 @@ services:
   depends_on: {mysql: {condition: service_healthy}}
   mem_limit: 512m
   cpus: 0.5
+ # Laravel sépare le traitement PHP-FPM du serveur HTTP nginx.
+ # Le budget mémoire total des deux conteneurs est de 448 + 64 = 512 Mio.
  laravel-php:
   build: {context: ./laravel-api, target: php}
   image: ${IMAGE_PREFIX:-backend-lab}/laravel-php:${IMAGE_TAG:-local}
@@ -64,5 +73,6 @@ services:
   depends_on: {laravel-php: {condition: service_started}}
   mem_limit: 64m
   cpus: 0.1
+# down conserve le volume ; down -v réinitialise volontairement le laboratoire.
 volumes:
  mysql-data:

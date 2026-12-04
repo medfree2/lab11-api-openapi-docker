@@ -4,7 +4,9 @@ WORKDIR /build
 COPY pom.xml .
 RUN mvn -B dependency:go-offline
 COPY src src
+# Les tests sont exécutés avant ce build par les jobs CI dédiés.
 RUN mvn -B package -DskipTests
+# Seul le JRE et le JAR sont nécessaires pour servir l’API.
 FROM eclipse-temurin:21-jre-alpine
 RUN apk add --no-cache curl && addgroup -S app && adduser -S app -G app
 WORKDIR /app

@@ -1,7 +1,8 @@
 {
   "info": {
     "name": "API Produits — spring",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Lab 11 : contrat CRUD, authentification Bearer, validation des données et contrôle de la persistance. Exécuter dans l’ordre sur la base locale du laboratoire."
   },
   "item": [
     {
@@ -66,6 +67,288 @@
       ]
     },
     {
+      "name": "Écriture avec une clé invalide",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/products",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "cle-invalide-de-test",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Écriture refusée\",\"price\":1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code HTTP 401\",()=>pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Refuser le nom vide",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/products",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{API_KEY}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"\",\"price\":1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code HTTP 400\",()=>pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Refuser le prix négatif",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/products",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{API_KEY}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Validation\",\"price\":-1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code HTTP 400\",()=>pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Refuser trois décimales",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/products",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{API_KEY}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Validation\",\"price\":1.234}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code HTTP 400\",()=>pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Refuser le dépassement du montant",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/products",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{API_KEY}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Validation\",\"price\":100000000}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code HTTP 400\",()=>pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Refuser le nom trop long",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/products",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{API_KEY}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"price\":1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code HTTP 400\",()=>pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "Créer un produit",
       "request": {
         "method": "POST",
@@ -108,7 +391,8 @@
             "exec": [
               "pm.test(\"Code HTTP 201\",()=>pm.response.to.have.status(201));",
               "pm.test(\"Identifiant présent\",()=>pm.expect(pm.response.json().id).to.be.a(\"number\"));",
-              "pm.environment.set(\"productId\",pm.response.json().id);"
+              "pm.environment.set(\"productId\",pm.response.json().id);",
+              "pm.test(\"Nom et prix créés\",()=>{const p=pm.response.json();pm.expect(p.name).to.eql(\"Clavier mécanique\");pm.expect(Number(p.price)).to.eql(79.99);});"
             ]
           }
         }
@@ -143,7 +427,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"Code HTTP 200\",()=>pm.response.to.have.status(200));",
-              "pm.test(\"Tableau non vide\",()=>pm.expect(pm.response.json().length).to.be.above(0));"
+              "pm.test(\"Tableau non vide\",()=>pm.expect(pm.response.json().length).to.be.above(0));",
+              "pm.test(\"Le produit créé figure dans la liste\",()=>pm.expect(pm.response.json().some(p=>p.id===Number(pm.environment.get(\"productId\")))).to.eql(true));"
             ]
           }
         }
@@ -177,7 +462,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Code HTTP 200\",()=>pm.response.to.have.status(200));"
+              "pm.test(\"Code HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Identité du produit relue\",()=>{const p=pm.response.json();pm.expect(p.id).to.eql(Number(pm.environment.get(\"productId\")));pm.expect(p.name).to.eql(\"Clavier mécanique\");pm.expect(Number(p.price)).to.eql(79.99);});"
             ]
           }
         }
@@ -224,7 +510,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Code HTTP 200\",()=>pm.response.to.have.status(200));"
+              "pm.test(\"Code HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"Nom et prix remplacés\",()=>{const p=pm.response.json();pm.expect(p.name).to.eql(\"Clavier modifié\");pm.expect(Number(p.price)).to.eql(89.99);});"
             ]
           }
         }
@@ -272,7 +559,90 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"Code HTTP 200\",()=>pm.response.to.have.status(200));",
-              "pm.test(\"Prix modifié\",()=>pm.expect(Number(pm.response.json().price)).to.eql(99.99));"
+              "pm.test(\"Prix modifié\",()=>pm.expect(Number(pm.response.json().price)).to.eql(99.99));",
+              "pm.test(\"PATCH conserve le nom\",()=>pm.expect(pm.response.json().name).to.eql(\"Clavier modifié\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Refuser un PATCH de prix négatif",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/products/{{productId}}/price",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{API_KEY}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"price\":-1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code HTTP 400\",()=>pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Relire le prix après PATCH",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/products/{{productId}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{API_KEY}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"La modification est conservée\",()=>{const p=pm.response.json();pm.expect(p.name).to.eql(\"Clavier modifié\");pm.expect(Number(p.price)).to.eql(99.99);});"
             ]
           }
         }
@@ -306,7 +676,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Code HTTP 204\",()=>pm.response.to.have.status(204));"
+              "pm.test(\"Code HTTP 204\",()=>pm.response.to.have.status(204));",
+              "pm.test(\"Le corps 204 est vide\",()=>pm.expect(pm.response.text()).to.eql(\"\"));"
             ]
           }
         }
@@ -316,6 +687,87 @@
       "name": "Vérifier la suppression",
       "request": {
         "method": "GET",
+        "url": "{{baseUrl}}/api/products/{{productId}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{API_KEY}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code HTTP 404\",()=>pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT après suppression renvoie 404",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/products/{{productId}}",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{API_KEY}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Produit supprimé\",\"price\":1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code HTTP 404\",()=>pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Seconde suppression renvoie 404",
+      "request": {
+        "method": "DELETE",
         "url": "{{baseUrl}}/api/products/{{productId}}",
         "header": [
           {
