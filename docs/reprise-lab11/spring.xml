@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="API Produits — spring" tests="19" time="0.184">
+  <testsuite name="Santé et connexion SQL" id="7e2b41aa-fa4f-46b8-8b15-c4b0884866b1" timestamp="2026-12-04T14:35:12.176Z" tests="1" failures="0" errors="0" time="0.018">
+    <testcase name="Code HTTP 200" time="0.018" classname="SanteEtConnexionSql"/>
+  </testsuite>
+  <testsuite name="Clé absente refusée" id="989aebb6-2e73-433a-a5e1-69358dab044d" timestamp="2026-12-04T14:35:12.176Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="Code HTTP 401" time="0.003" classname="CleAbsenteRefusee"/>
+  </testsuite>
+  <testsuite name="Écriture avec une clé invalide" id="58f4f8d3-0882-4fcf-9b65-a183cd111b4a" timestamp="2026-12-04T14:35:12.176Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="Code HTTP 401" time="0.004" classname="EcritureAvecUneCleInvalide"/>
+  </testsuite>
+  <testsuite name="Refuser le nom vide" id="dff12473-09c1-4c9b-9c8e-a02564041138" timestamp="2026-12-04T14:35:12.176Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="Code HTTP 400" time="0.006" classname="RefuserLeNomVide"/>
+  </testsuite>
+  <testsuite name="Refuser le prix négatif" id="1a40614b-23df-4d98-941c-0310e7223b5a" timestamp="2026-12-04T14:35:12.176Z" tests="1" failures="0" errors="0" time="0.007">
+    <testcase name="Code HTTP 400" time="0.007" classname="RefuserLePrixNegatif"/>
+  </testsuite>
+  <testsuite name="Refuser trois décimales" id="ea87be75-764b-44d6-a0c6-f5bbf498526a" timestamp="2026-12-04T14:35:12.176Z" tests="1" failures="0" errors="0" time="0.007">
+    <testcase name="Code HTTP 400" time="0.007" classname="RefuserTroisDecimales"/>
+  </testsuite>
+  <testsuite name="Refuser le dépassement du montant" id="dc54aa27-e05e-4a54-9654-83125be1e99a" timestamp="2026-12-04T14:35:12.176Z" tests="1" failures="0" errors="0" time="0.007">
+    <testcase name="Code HTTP 400" time="0.007" classname="RefuserLeDepassementDuMontant"/>
+  </testsuite>
+  <testsuite name="Refuser le nom trop long" id="85c02bd1-e5f2-44a6-99d7-e97ef17852ab" timestamp="2026-12-04T14:35:12.176Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="Code HTTP 400" time="0.006" classname="RefuserLeNomTropLong"/>
+  </testsuite>
+  <testsuite name="Créer un produit" id="b1c89aaf-39a5-40cf-88c4-6dbe3926c94c" timestamp="2026-12-04T14:35:12.176Z" tests="3" failures="0" errors="0" time="0.011">
+    <testcase name="Code HTTP 201" time="0.011" classname="CreerUnProduit"/>
+    <testcase name="Identifiant présent" time="0.011" classname="CreerUnProduit"/>
+    <testcase name="Nom et prix créés" time="0.011" classname="CreerUnProduit"/>
+  </testsuite>
+  <testsuite name="Lister les produits" id="13070b0b-cad0-491b-849b-6a3398d3e3eb" timestamp="2026-12-04T14:35:12.176Z" tests="3" failures="0" errors="0" time="0.007">
+    <testcase name="Code HTTP 200" time="0.007" classname="ListerLesProduits"/>
+    <testcase name="Tableau non vide" time="0.007" classname="ListerLesProduits"/>
+    <testcase name="Le produit créé figure dans la liste" time="0.007" classname="ListerLesProduits"/>
+  </testsuite>
+  <testsuite name="Lire le produit créé" id="4e334d00-b58e-4eb0-8f20-55c01c17940c" timestamp="2026-12-04T14:35:12.176Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Code HTTP 200" time="0.006" classname="LireLeProduitCree"/>
+    <testcase name="Identité du produit relue" time="0.006" classname="LireLeProduitCree"/>
+  </testsuite>
+  <testsuite name="Remplacer le produit" id="78fa19ee-9985-46a0-9574-d3d9976017ae" timestamp="2026-12-04T14:35:12.176Z" tests="2" failures="0" errors="0" time="0.026">
+    <testcase name="Code HTTP 200" time="0.026" classname="RemplacerLeProduit"/>
+    <testcase name="Nom et prix remplacés" time="0.026" classname="RemplacerLeProduit"/>
+  </testsuite>
+  <testsuite name="Modifier uniquement le prix" id="a1714996-7d34-4dab-904d-617240fdbc2b" timestamp="2026-12-04T14:35:12.176Z" tests="3" failures="0" errors="0" time="0.010">
+    <testcase name="Code HTTP 200" time="0.010" classname="ModifierUniquementLePrix"/>
+    <testcase name="Prix modifié" time="0.010" classname="ModifierUniquementLePrix"/>
+    <testcase name="PATCH conserve le nom" time="0.010" classname="ModifierUniquementLePrix"/>
+  </testsuite>
+  <testsuite name="Refuser un PATCH de prix négatif" id="ad4f510f-157c-4b79-94ad-1cf499d318e8" timestamp="2026-12-04T14:35:12.176Z" tests="1" failures="0" errors="0" time="0.005">
+    <testcase name="Code HTTP 400" time="0.005" classname="RefuserUnPatchDePrixNegatif"/>
+  </testsuite>
+  <testsuite name="Relire le prix après PATCH" id="affbe8f9-c29a-4ed9-8946-1cba4cb0ecff" timestamp="2026-12-04T14:35:12.176Z" tests="2" failures="0" errors="0" time="0.007">
+    <testcase name="Code HTTP 200" time="0.007" classname="RelireLePrixApresPatch"/>
+    <testcase name="La modification est conservée" time="0.007" classname="RelireLePrixApresPatch"/>
+  </testsuite>
+  <testsuite name="Supprimer le produit" id="aadc4216-ac61-473a-803b-323f03eed531" timestamp="2026-12-04T14:35:12.176Z" tests="2" failures="0" errors="0" time="0.032">
+    <testcase name="Code HTTP 204" time="0.032" classname="SupprimerLeProduit"/>
+    <testcase name="Le corps 204 est vide" time="0.032" classname="SupprimerLeProduit"/>
+  </testsuite>
+  <testsuite name="Vérifier la suppression" id="7a743f1b-3855-4d91-afb8-beb490ca5fb9" timestamp="2026-12-04T14:35:12.176Z" tests="1" failures="0" errors="0" time="0.008">
+    <testcase name="Code HTTP 404" time="0.008" classname="VerifierLaSuppression"/>
+  </testsuite>
+  <testsuite name="PUT après suppression renvoie 404" id="da270011-b156-47d3-81aa-f3424b423527" timestamp="2026-12-04T14:35:12.176Z" tests="1" failures="0" errors="0" time="0.007">
+    <testcase name="Code HTTP 404" time="0.007" classname="PutApresSuppressionRenvoie404"/>
+  </testsuite>
+  <testsuite name="Seconde suppression renvoie 404" id="c264abda-e164-423f-8f5b-af3302682ca5" timestamp="2026-12-04T14:35:12.176Z" tests="1" failures="0" errors="0" time="0.007">
+    <testcase name="Code HTTP 404" time="0.007" classname="SecondeSuppressionRenvoie404"/>
+  </testsuite>
+</testsuites>

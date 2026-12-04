@@ -1,0 +1,23 @@
+[
+  {
+    "api": "spring",
+    "requetes": 19,
+    "assertions": 29,
+    "assertionsEchouees": 0,
+    "reussi": true
+  },
+  {
+    "api": "express",
+    "requetes": 19,
+    "assertions": 29,
+    "assertionsEchouees": 0,
+    "reussi": true
+  },
+  {
+    "api": "laravel",
+    "requetes": 19,
+    "assertions": 29,
+    "assertionsEchouees": 0,
+    "reussi": true
+  }
+]

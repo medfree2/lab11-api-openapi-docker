@@ -1,0 +1,27 @@
+[
+  {
+    "fichier": "openapi/openapi.yaml",
+    "operations": 6,
+    "valide": true
+  },
+  {
+    "fichier": "openapi/spring-openapi.yaml",
+    "operations": 6,
+    "valide": true
+  },
+  {
+    "fichier": "express-api/docs/openapi.yaml",
+    "operations": 6,
+    "valide": true
+  },
+  {
+    "fichier": "openapi/laravel-openapi.yaml",
+    "operations": 6,
+    "valide": true
+  },
+  {
+    "fichier": "openapi/laravel-generated.json",
+    "operations": 6,
+    "valide": true
+  }
+]

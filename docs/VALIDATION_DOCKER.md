@@ -1,4 +1,8 @@
-# Validation réelle du Lab 11
+# Validation Docker du Lab 11
+
+La [reprise complète validée](reprise-lab11/VALIDATION.md) ajoute les collections approfondies, les rapports XML et le runtime Laravel allégé.
+
+## Validation historique
 
 Exécution GitHub Actions du 3 décembre 2026, [numéro 47118947783](https://github.com/medfree2/lab11-api-openapi-docker/actions/runs/47118947783), commit applicatif `359507897299555a3db17d18f90705ecfed4422e`. La deuxième tentative du job d’intégration réussit après un refus temporaire HTTP 429 du registre Maven pendant la première construction.
 

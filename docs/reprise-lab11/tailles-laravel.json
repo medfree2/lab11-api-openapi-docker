@@ -1,0 +1,14 @@
+[
+  {
+    "service": "laravel-php",
+    "octets": 22275827,
+    "Mo_decimaux": 22.28,
+    "MiB": 21.24
+  },
+  {
+    "service": "laravel-api",
+    "octets": 28830299,
+    "Mo_decimaux": 28.83,
+    "MiB": 27.49
+  }
+]

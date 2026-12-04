@@ -119,7 +119,7 @@ Les commandes suivantes sont exécutées par la CI avant le job Docker :
 
 Pour lancer Laravel hors Docker, préparer son `.env` à partir du fichier d’exemple et exécuter `php artisan key:generate`. Les dépendances PHP requises sont indiquées dans son `composer.json`.
 
-Les [54 contrôles HTTP déjà exécutés](docs/verification-http/EXECUTION.md) et la [validation Docker historique](docs/VALIDATION_DOCKER.md) conservent leurs révisions sources. Les nouveaux rapports Newman sont attachés à l’exécution du commit qui les a produits ; le nombre d’assertions prévues ne remplace pas leur résultat.
+Les [54 contrôles HTTP déjà exécutés](docs/verification-http/EXECUTION.md) et la [validation Docker historique](docs/VALIDATION_DOCKER.md) conservent leurs révisions sources. La [nouvelle validation complète](docs/reprise-lab11/VALIDATION.md) a réussi : **13 tests applicatifs, 57 requêtes Newman, 87 assertions et 54 contrôles HTTP**, sans échec. Les rapports XML des trois collections, le bilan JSON et les mesures Docker sont conservés avec la révision testée.
 
 ## 7. Construction, optimisation et déploiement Docker
 
@@ -144,7 +144,7 @@ docker compose down
 
 Le volume persiste après `down`. `down -v` efface volontairement les données du laboratoire. Les builds et déploiements sont vérifiés dans GitHub Actions avec Docker et MySQL. Il s’agit d’un environnement local reproductible, pas d’un site public permanent.
 
-L’optimisation Laravel utilise un runtime Alpine 3.22 avec les paquets officiels PHP 8.4 et les seules dépendances de production. Aucun compilateur ni Composer ne reste dans cette image. Le contrôle `python verification/tailles_images.py` enregistre la taille non compressée retournée par Docker et exige au plus 120 Mo pour PHP-FPM. L’image nginx est mesurée et annoncée séparément : cette cible ne désigne pas la somme des deux images. Le [rapport des tailles réelles](docs/VALIDATION_DOCKER.md) distingue cette mesure de l’occupation disque et de la taille compressée.
+L’optimisation Laravel utilise un runtime Alpine 3.22 avec les paquets officiels PHP 8.4 et les seules dépendances de production. Aucun compilateur ni Composer ne reste dans cette image. Le contrôle `python verification/tailles_images.py` enregistre la valeur `Size` retournée par Docker pour chaque image. Sur le runner utilisé, PHP-FPM représente **22,3 Mo de contenu et 134 Mo d’occupation disque** ; nginx représente 28,8 Mo de contenu et 102 Mo sur disque. PHP-FPM occupait auparavant 225 Mo sur disque dans le même type d’environnement. Le garde-fou sur la valeur `Size` ne prouve pas une occupation disque inférieure à 120 Mo : **cette cible disque reste non atteinte**. Le [rapport détaillé](docs/VALIDATION_DOCKER.md) distingue les mesures et leurs sources.
 
 ## 8. Correspondance avec la grille du support
 
