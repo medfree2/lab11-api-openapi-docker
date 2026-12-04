@@ -127,7 +127,7 @@ La [validation Docker et Newman](docs/VALIDATION_DOCKER.md) a réussi : 13 tests
 
 ## Captures après exécution
 
-Les 6 captures ci-dessous proviennent des applications ou des rapports réellement exécutés, dans Docker sur un runner Linux avec Chromium. Elles ne représentent ni des pages GitHub ni une exécution sous Windows.
+Les 6 captures ci-dessous proviennent des applications ou des rapports réellement exécutés, dans Docker sur un runner Linux avec Chromium.
 
 [Exécution source](https://github.com/medfree2/lab11-api-openapi-docker/actions/runs/47202355392) · commit `8aa6f5303e32fe086dffb734193eed9ba151b342` · [provenance et empreintes](docs/preuves-captures/execution.json).
 
@@ -155,4 +155,3 @@ Les 6 captures ci-dessous proviennent des applications ou des rapports réelleme
 
 ![Laravel : création réelle, HTTP 201](docs/captures/lab11-06.jpg)
 
-La reproduction manuelle sous Windows est décrite dans le [guide des captures](docs/CAPTURES_WINDOWS.md).
