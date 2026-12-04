@@ -30,6 +30,8 @@ jobs:
    - run: python3 scripts/setup.py
    - name: Construire et démarrer les conteneurs
      run: docker compose up -d --build --wait --wait-timeout 240
+   - name: Mesurer et contrôler la taille du runtime Laravel
+     run: python3 verification/tailles_images.py
    - name: Tests HTTP et Newman
      run: |
       set -a

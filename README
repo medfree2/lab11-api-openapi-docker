@@ -129,7 +129,7 @@ Les [Dockerfiles Spring](spring-api/Dockerfile), [Express](express-api/Dockerfil
 | --- | --- | --- |
 | Spring | Maven et JDK compilent le JAR | JRE Alpine, utilisateur dédié |
 | Express | `npm ci --omit=dev` dans une étape isolée | Node Alpine, utilisateur node |
-| Laravel PHP | Composer sans dépendances de développement et génération Swagger | PHP-FPM, utilisateur www-data, sans Composer |
+| Laravel PHP | Composer sans dépendances de développement et génération Swagger | PHP-FPM Alpine 3.22, utilisateur lab, sans Composer |
 | Laravel nginx | Ressources publiques issues du build | Serveur HTTP séparé |
 
 Les `.dockerignore` excluent les secrets, dépendances locales et fichiers de tests du contexte. MySQL initialise le schéma et les données au premier démarrage du volume ; la migration ne dépend pas d’une base disponible pendant le build.
@@ -144,7 +144,7 @@ docker compose down
 
 Le volume persiste après `down`. `down -v` efface volontairement les données du laboratoire. Les builds et déploiements sont vérifiés dans GitHub Actions avec Docker et MySQL. Il s’agit d’un environnement local reproductible, pas d’un site public permanent.
 
-L’optimisation Laravel sépare PHP-FPM et nginx et exclut les dépendances de développement. Le [rapport des tailles réelles](docs/VALIDATION_DOCKER.md) distingue occupation disque et taille du contenu. La cible pédagogique de 120 Mo ne doit pas être présentée comme atteinte lorsque la mesure disque diffère.
+L’optimisation Laravel utilise un runtime Alpine 3.22 avec les paquets officiels PHP 8.4 et les seules dépendances de production. Aucun compilateur ni Composer ne reste dans cette image. Le contrôle `python verification/tailles_images.py` enregistre la taille non compressée retournée par Docker et exige au plus 120 Mo pour PHP-FPM. L’image nginx est mesurée et annoncée séparément : cette cible ne désigne pas la somme des deux images. Le [rapport des tailles réelles](docs/VALIDATION_DOCKER.md) distingue cette mesure de l’occupation disque et de la taille compressée.
 
 ## 8. Correspondance avec la grille du support
 
