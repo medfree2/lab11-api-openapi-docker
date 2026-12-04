@@ -1,8 +1,26 @@
 # Lab 11 — Documentation, tests et conteneurisation des API REST
 
+## Lancement, configuration et test de l’API
+
+Depuis la racine du dépôt, avec Docker Compose, Python 3 et Node.js 22 disponibles :
+
+```powershell
+python scripts/setup.py
+docker compose up -d --build --wait --wait-timeout 240
+docker compose ps
+npm ci
+$ligne = Get-Content .env | Where-Object { $_ -like "API_KEY=*" }
+$env:API_KEY = $ligne.Substring(8)
+npm run test:api
+python verification/contrat_http.py
+Remove-Item Env:API_KEY
+```
+
+Le script de préparation génère le fichier local `.env` sans afficher ses secrets. Spring écoute sur 8080, Express sur 3000 et Laravel sur 8000. Les commandes par technologie, les routes, les erreurs attendues et les captures figurent plus bas. [Rapport du laboratoire](RAPPORT.md).
+
 ## Rapport et vérification du contrat
 
-Le [rapport complet de ce laboratoire](RAPPORT.md) explique les choix, les preuves d’exécution et les limites. La [suite HTTP complémentaire](verification/contrat_http.py) vérifie **54 contrôles** sur les trois API démarrées avec MySQL : accès refusés, validation, prix zéro, précision, relecture, PATCH, PUT et suppression. Les rapports JSON/XML sont conservés dans les artefacts de validation, sous `results/contracts/`. Son état est lié au commit exécuté ; un script ajouté n’est pas une preuve de réussite.
+Le [rapport complet de ce laboratoire](RAPPORT.md) explique les choix, les preuves d’exécution et les limites. La [suite HTTP complémentaire](verification/contrat_http.py) vérifie **54 contrôles** sur les trois API démarrées avec MySQL : accès refusés, validation, prix zéro, précision, relecture, PATCH, PUT et suppression. Les rapports JSON/XML sont conservés dans les artefacts de validation, sous `results/contracts/`. **Résultat exécuté : 54 contrôles réussis, aucun échec.** [Rapport JSON](docs/verification-http/resultats.json) · [Rapport XML](docs/verification-http/contrat-http.xml) · [Provenance](docs/verification-http/EXECUTION.md).
 
 ## Guide de lecture et livrables
 

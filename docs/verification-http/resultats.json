@@ -1,0 +1,542 @@
+[
+  {
+    "api": "spring",
+    "controle": "Santé et connexion SQL",
+    "methode": "GET",
+    "chemin": "/api/health",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.0115
+  },
+  {
+    "api": "spring",
+    "controle": "Lecture sans clé refusée",
+    "methode": "GET",
+    "chemin": "/api/products",
+    "attendu": 401,
+    "statut": 401,
+    "reussi": true,
+    "secondes": 0.0028
+  },
+  {
+    "api": "spring",
+    "controle": "Écriture avec mauvaise clé refusée",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 401,
+    "statut": 401,
+    "reussi": true,
+    "secondes": 0.0017
+  },
+  {
+    "api": "spring",
+    "controle": "Nom vide refusé",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 400,
+    "statut": 400,
+    "reussi": true,
+    "secondes": 0.0159
+  },
+  {
+    "api": "spring",
+    "controle": "Prix négatif refusé",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 400,
+    "statut": 400,
+    "reussi": true,
+    "secondes": 0.1362
+  },
+  {
+    "api": "spring",
+    "controle": "Trois décimales refusées",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 400,
+    "statut": 400,
+    "reussi": true,
+    "secondes": 0.0043
+  },
+  {
+    "api": "spring",
+    "controle": "Dépassement du montant refusé",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 400,
+    "statut": 400,
+    "reussi": true,
+    "secondes": 0.0038
+  },
+  {
+    "api": "spring",
+    "controle": "Nom trop long refusé",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 400,
+    "statut": 400,
+    "reussi": true,
+    "secondes": 0.0041
+  },
+  {
+    "api": "spring",
+    "controle": "Création au prix zéro",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 201,
+    "statut": 201,
+    "reussi": true,
+    "secondes": 0.0858
+  },
+  {
+    "api": "spring",
+    "controle": "Lecture du produit créé",
+    "methode": "GET",
+    "chemin": "/api/products/7",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.0055
+  },
+  {
+    "api": "spring",
+    "controle": "PATCH conserve le nom",
+    "methode": "PATCH",
+    "chemin": "/api/products/7/price",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.0093
+  },
+  {
+    "api": "spring",
+    "controle": "PUT modifie nom et prix",
+    "methode": "PUT",
+    "chemin": "/api/products/7",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.0869
+  },
+  {
+    "api": "spring",
+    "controle": "Liste ordonnée contenant le produit",
+    "methode": "GET",
+    "chemin": "/api/products",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.3178
+  },
+  {
+    "api": "spring",
+    "controle": "Modification relue en base",
+    "methode": "GET",
+    "chemin": "/api/products/7",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.0848
+  },
+  {
+    "api": "spring",
+    "controle": "Suppression sans corps",
+    "methode": "DELETE",
+    "chemin": "/api/products/7",
+    "attendu": 204,
+    "statut": 204,
+    "reussi": true,
+    "secondes": 0.0098
+  },
+  {
+    "api": "spring",
+    "controle": "Lecture après suppression",
+    "methode": "GET",
+    "chemin": "/api/products/7",
+    "attendu": 404,
+    "statut": 404,
+    "reussi": true,
+    "secondes": 0.0904
+  },
+  {
+    "api": "spring",
+    "controle": "PUT ne recrée pas un produit supprimé",
+    "methode": "PUT",
+    "chemin": "/api/products/7",
+    "attendu": 404,
+    "statut": 404,
+    "reussi": true,
+    "secondes": 0.0076
+  },
+  {
+    "api": "spring",
+    "controle": "Seconde suppression renvoie 404",
+    "methode": "DELETE",
+    "chemin": "/api/products/7",
+    "attendu": 404,
+    "statut": 404,
+    "reussi": true,
+    "secondes": 0.0054
+  },
+  {
+    "api": "express",
+    "controle": "Santé et connexion SQL",
+    "methode": "GET",
+    "chemin": "/api/health",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.0033
+  },
+  {
+    "api": "express",
+    "controle": "Lecture sans clé refusée",
+    "methode": "GET",
+    "chemin": "/api/products",
+    "attendu": 401,
+    "statut": 401,
+    "reussi": true,
+    "secondes": 0.0013
+  },
+  {
+    "api": "express",
+    "controle": "Écriture avec mauvaise clé refusée",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 401,
+    "statut": 401,
+    "reussi": true,
+    "secondes": 0.0014
+  },
+  {
+    "api": "express",
+    "controle": "Nom vide refusé",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 400,
+    "statut": 400,
+    "reussi": true,
+    "secondes": 0.0013
+  },
+  {
+    "api": "express",
+    "controle": "Prix négatif refusé",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 400,
+    "statut": 400,
+    "reussi": true,
+    "secondes": 0.0012
+  },
+  {
+    "api": "express",
+    "controle": "Trois décimales refusées",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 400,
+    "statut": 400,
+    "reussi": true,
+    "secondes": 0.0014
+  },
+  {
+    "api": "express",
+    "controle": "Dépassement du montant refusé",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 400,
+    "statut": 400,
+    "reussi": true,
+    "secondes": 0.0013
+  },
+  {
+    "api": "express",
+    "controle": "Nom trop long refusé",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 400,
+    "statut": 400,
+    "reussi": true,
+    "secondes": 0.0012
+  },
+  {
+    "api": "express",
+    "controle": "Création au prix zéro",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 201,
+    "statut": 201,
+    "reussi": true,
+    "secondes": 0.0027
+  },
+  {
+    "api": "express",
+    "controle": "Lecture du produit créé",
+    "methode": "GET",
+    "chemin": "/api/products/8",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.0017
+  },
+  {
+    "api": "express",
+    "controle": "PATCH conserve le nom",
+    "methode": "PATCH",
+    "chemin": "/api/products/8/price",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.0029
+  },
+  {
+    "api": "express",
+    "controle": "PUT modifie nom et prix",
+    "methode": "PUT",
+    "chemin": "/api/products/8",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.003
+  },
+  {
+    "api": "express",
+    "controle": "Liste ordonnée contenant le produit",
+    "methode": "GET",
+    "chemin": "/api/products",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.0023
+  },
+  {
+    "api": "express",
+    "controle": "Modification relue en base",
+    "methode": "GET",
+    "chemin": "/api/products/8",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.0015
+  },
+  {
+    "api": "express",
+    "controle": "Suppression sans corps",
+    "methode": "DELETE",
+    "chemin": "/api/products/8",
+    "attendu": 204,
+    "statut": 204,
+    "reussi": true,
+    "secondes": 0.0022
+  },
+  {
+    "api": "express",
+    "controle": "Lecture après suppression",
+    "methode": "GET",
+    "chemin": "/api/products/8",
+    "attendu": 404,
+    "statut": 404,
+    "reussi": true,
+    "secondes": 0.0016
+  },
+  {
+    "api": "express",
+    "controle": "PUT ne recrée pas un produit supprimé",
+    "methode": "PUT",
+    "chemin": "/api/products/8",
+    "attendu": 404,
+    "statut": 404,
+    "reussi": true,
+    "secondes": 0.0016
+  },
+  {
+    "api": "express",
+    "controle": "Seconde suppression renvoie 404",
+    "methode": "DELETE",
+    "chemin": "/api/products/8",
+    "attendu": 404,
+    "statut": 404,
+    "reussi": true,
+    "secondes": 0.0012
+  },
+  {
+    "api": "laravel",
+    "controle": "Santé et connexion SQL",
+    "methode": "GET",
+    "chemin": "/api/health",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.0078
+  },
+  {
+    "api": "laravel",
+    "controle": "Lecture sans clé refusée",
+    "methode": "GET",
+    "chemin": "/api/products",
+    "attendu": 401,
+    "statut": 401,
+    "reussi": true,
+    "secondes": 0.0067
+  },
+  {
+    "api": "laravel",
+    "controle": "Écriture avec mauvaise clé refusée",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 401,
+    "statut": 401,
+    "reussi": true,
+    "secondes": 0.0059
+  },
+  {
+    "api": "laravel",
+    "controle": "Nom vide refusé",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 422,
+    "statut": 422,
+    "reussi": true,
+    "secondes": 0.0065
+  },
+  {
+    "api": "laravel",
+    "controle": "Prix négatif refusé",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 422,
+    "statut": 422,
+    "reussi": true,
+    "secondes": 0.006
+  },
+  {
+    "api": "laravel",
+    "controle": "Trois décimales refusées",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 422,
+    "statut": 422,
+    "reussi": true,
+    "secondes": 0.0056
+  },
+  {
+    "api": "laravel",
+    "controle": "Dépassement du montant refusé",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 422,
+    "statut": 422,
+    "reussi": true,
+    "secondes": 0.0058
+  },
+  {
+    "api": "laravel",
+    "controle": "Nom trop long refusé",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 422,
+    "statut": 422,
+    "reussi": true,
+    "secondes": 0.0059
+  },
+  {
+    "api": "laravel",
+    "controle": "Création au prix zéro",
+    "methode": "POST",
+    "chemin": "/api/products",
+    "attendu": 201,
+    "statut": 201,
+    "reussi": true,
+    "secondes": 0.0337
+  },
+  {
+    "api": "laravel",
+    "controle": "Lecture du produit créé",
+    "methode": "GET",
+    "chemin": "/api/products/9",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.0089
+  },
+  {
+    "api": "laravel",
+    "controle": "PATCH conserve le nom",
+    "methode": "PATCH",
+    "chemin": "/api/products/9/price",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.0099
+  },
+  {
+    "api": "laravel",
+    "controle": "PUT modifie nom et prix",
+    "methode": "PUT",
+    "chemin": "/api/products/9",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.0087
+  },
+  {
+    "api": "laravel",
+    "controle": "Liste ordonnée contenant le produit",
+    "methode": "GET",
+    "chemin": "/api/products",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.0072
+  },
+  {
+    "api": "laravel",
+    "controle": "Modification relue en base",
+    "methode": "GET",
+    "chemin": "/api/products/9",
+    "attendu": 200,
+    "statut": 200,
+    "reussi": true,
+    "secondes": 0.0072
+  },
+  {
+    "api": "laravel",
+    "controle": "Suppression sans corps",
+    "methode": "DELETE",
+    "chemin": "/api/products/9",
+    "attendu": 204,
+    "statut": 204,
+    "reussi": true,
+    "secondes": 0.0076
+  },
+  {
+    "api": "laravel",
+    "controle": "Lecture après suppression",
+    "methode": "GET",
+    "chemin": "/api/products/9",
+    "attendu": 404,
+    "statut": 404,
+    "reussi": true,
+    "secondes": 0.0068
+  },
+  {
+    "api": "laravel",
+    "controle": "PUT ne recrée pas un produit supprimé",
+    "methode": "PUT",
+    "chemin": "/api/products/9",
+    "attendu": 404,
+    "statut": 404,
+    "reussi": true,
+    "secondes": 0.0463
+  },
+  {
+    "api": "laravel",
+    "controle": "Seconde suppression renvoie 404",
+    "methode": "DELETE",
+    "chemin": "/api/products/9",
+    "attendu": 404,
+    "statut": 404,
+    "reussi": true,
+    "secondes": 0.0069
+  }
+]
