@@ -36,6 +36,7 @@ jobs:
       source .env
       set +a
       python3 scripts/smoke.py
+      python3 verification/contrat_http.py
       npm run test:api
    - name: Diagnostics
      if: always()
